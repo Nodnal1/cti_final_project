@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://ftekfxvmp6ae"]
+
+[ext_resource type="Script" uid="uid://dr10pmf2l8s5g" path="res://disguise.gd" id="1_j7j8k"]
+
+[sub_resource type="Gradient" id="Gradient_bs3q7"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ebgux"]
+gradient = SubResource("Gradient_bs3q7")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebgux"]
+size = Vector2(162, 157)
+
+[node name="disguise" type="Node2D" unique_id=241804254]
+script = ExtResource("1_j7j8k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=237815308]
+texture = SubResource("GradientTexture2D_ebgux")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=858631434]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1279012362]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_ebgux")
+
+[node name="interact" type="Label" parent="." unique_id=2134964473]
+offset_left = -4.0
+offset_top = -64.0
+offset_right = 5.0
+offset_bottom = -41.0
+text = "E"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

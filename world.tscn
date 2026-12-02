@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cfvdpy7djlo5s"]
+
+[ext_resource type="PackedScene" uid="uid://c4qi1y03l7jwh" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://ftekfxvmp6ae" path="res://disguise.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://si00lvkrqykc" path="res://guard.tscn" id="3_tlwt5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebgux"]
+size = Vector2(147.5, 1664)
+
+[sub_resource type="Gradient" id="Gradient_f3sb7"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ebgux"]
+gradient = SubResource("Gradient_f3sb7")
+
+[node name="world" type="Node2D" unique_id=1853739684]
+
+[node name="player" parent="." unique_id=897956585 instance=ExtResource("1_f3sb7")]
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=2058672682]
+zoom = Vector2(0.3, 0.3)
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="walls" type="StaticBody2D" parent="." unique_id=2050882698]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls" unique_id=189466611]
+position = Vector2(967, 334)
+shape = SubResource("RectangleShape2D_ebgux")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="walls" unique_id=782895438]
+position = Vector2(187, -185)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_ebgux")
+
+[node name="Sprite2D" type="Sprite2D" parent="walls" unique_id=1331894321]
+position = Vector2(187.00003, -184)
+scale = Vector2(26.03125, 2.4374998)
+texture = SubResource("GradientTexture2D_ebgux")
+
+[node name="Sprite2D2" type="Sprite2D" parent="walls" unique_id=1168082982]
+position = Vector2(968, 334)
+rotation = 1.5707964
+scale = Vector2(26.03125, 2.4374998)
+texture = SubResource("GradientTexture2D_ebgux")
+
+[node name="disguise" parent="." unique_id=241804254 instance=ExtResource("2_fj7yv")]
+position = Vector2(7, 624)
+scale = Vector2(3, 3)
+
+[node name="guard" parent="." unique_id=419870908 instance=ExtResource("3_tlwt5")]
+position = Vector2(3, 550)
