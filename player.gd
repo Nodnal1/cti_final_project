@@ -3,6 +3,9 @@ extends CharacterBody2D
 @export var speed = 1000
 @export var friction = 0.8
 @export var acceleration = 1
+var money = 0
+var weight = 0
+var max_weight = 0
 
 var disguise = null
 
@@ -22,7 +25,8 @@ func _physics_process(delta: float) -> void:
 	if disguise != null:
 		disguise.global_position = global_position
 	var direction = get_input()
-
+	$UI/money.text = str('$',money)
+	$UI/weight.text = str(weight,'/',max_weight)
 
 		
 

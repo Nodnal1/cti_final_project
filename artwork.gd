@@ -1,0 +1,29 @@
+extends Area2D
+
+var entered = false
+var player = null
+@export var money : float = 1.0
+@export var weight : float = 1.0
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	$interact.visible = entered and player.disguise != self
+	if Input.is_action_just_pressed("interact") and entered and visible:
+		hide()
+		player.money += money
+		player.weight += weight
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if not entered:
+		player = body
+		entered = true
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if entered:
+		entered = false

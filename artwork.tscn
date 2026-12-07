@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cdoujul8ag65"]
+
+[ext_resource type="Script" uid="uid://dq8tb2y4kwel3" path="res://artwork.gd" id="1_3qcxw"]
+
+[node name="artwork_area" type="Area2D" unique_id=391106634]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_3qcxw")
+
+[node name="interact" type="Label" parent="." unique_id=233938177]
+offset_left = -4.0
+offset_top = -39.0
+offset_right = 36.0
+offset_bottom = -16.0
+text = "E"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
