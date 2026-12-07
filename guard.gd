@@ -13,42 +13,49 @@ func _ready() -> void:
 	#$eye_area_sprite.rotation_degrees = rot
 
 func _physics_process(delta: float) -> void:
+
+
+	
 	$detection.value = detect_num
 	
-	if detect_num >0:
+	if detect_num >0 or caught:
 		look_at(player.global_position)
+		rotation_degrees += rot
 	else:
-		rotation = lerp(rotation,0.0,0.1)
+		rotate(0.008)
+		#rotation = lerp(rotation,0.0,0.1)
 		
 	#rotation = lerp(rotation,rot,0.1)
 	
-	if detect_num == 100:
+	if detect_num >= 100:
 		caught = true
 	
 	#if not caught:
 	#	if $scan_line.get_collider(0) != null and $scan_line.get_collider(0).name == 'player':
 	#		player = $scan_line.get_collider(0)
 	#	else:
-	#		player = null
+	#		player = nullW
 	
 	if not $scan_line.is_colliding():
 		detect_num = 0
-	else:
+	elif $scan_line.get_collider(0).name == 'player':
 		if player.disguise == null:
 			detect_num = 100
 		else:
-			if player.velocity > Vector2(0,0):
-				detect_num += 0.8
+			if player.velocity > Vector2(0,0) or player.velocity < Vector2(0,0):
+				detect_num += 0.5 #+ (player.velocity.x / 1000)
 			else:
 				detect_num -= 0.5
 	if caught:
 		var direction = global_position.direction_to(player.global_position)
-		velocity = direction * 800
+		velocity = direction * 1000
 		move_and_slide()
 		
-		
-	
-
+func _process(delta: float) -> void:
+	if $scan_line.is_colliding():
+		#$eyeline.points = [$scan_line.position, to_local($scan_line.get_collision_point(0))]
+		$eyeline.set_point_position(0,$scan_line.position)
+		$eyeline.set_point_position(1, to_local($scan_line.get_collision_point(0)))
 
 
 

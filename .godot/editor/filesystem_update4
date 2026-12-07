@@ -1,7 +1,6 @@
-res://guard.tscn
 res://guard.gd
-res://player.tscn
 res://world.tscn
-res://artwork.gd
-res://artwork.tscn
+res://guard.tscn
+res://player.tscn
 res://player.gd
+res://artwork.gd

@@ -13,9 +13,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	$interact.visible = entered and player.disguise != self
 	if Input.is_action_just_pressed("interact") and entered and visible:
-		hide()
-		player.money += money
-		player.weight += weight
+		if player.weight + weight < player.max_weight:
+			hide()
+			player.money += money
+			player.weight += weight
 
 
 func _on_body_entered(body: Node2D) -> void:

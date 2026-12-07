@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export var acceleration = 1
 var money = 0
 var weight = 0
-var max_weight = 0
+var max_weight = 10
 
 var disguise = null
 
@@ -22,6 +22,7 @@ func get_input():
 	return input
 	
 func _physics_process(delta: float) -> void:
+	print(velocity)
 	if disguise != null:
 		disguise.global_position = global_position
 	var direction = get_input()
@@ -31,7 +32,7 @@ func _physics_process(delta: float) -> void:
 		
 
 	if direction.length() > 0:
-		velocity = velocity.lerp(direction.normalized() * speed, acceleration)
+		velocity = velocity.lerp(direction.normalized() * (speed - (weight * 20)), acceleration)
 
 
 	else:
@@ -40,7 +41,8 @@ func _physics_process(delta: float) -> void:
 
 	if disguise != null:
 		velocity /= 3
-	
+	if Input.is_action_pressed("sprint"):
+		velocity *= 2
 
 
 	move_and_slide()

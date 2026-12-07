@@ -56,13 +56,19 @@ shape = SubResource("CircleShape2D_ebgux")
 [node name="scan_line" type="ShapeCast2D" parent="." unique_id=1180201209]
 position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_aoykg")
-target_position = Vector2(424, 1)
-collision_mask = 2
+target_position = Vector2(2317, -5)
+collision_mask = 3
 
 [node name="eye_area_sprite" type="Sprite2D" parent="scan_line" unique_id=759587554]
-position = Vector2(214.00002, 3.5)
-scale = Vector2(11.28125, 4.703125)
+visible = false
+position = Vector2(2260, 3.5)
+scale = Vector2(75.21875, 4.703125)
 texture = SubResource("GradientTexture2D_ebgux")
+
+[node name="eyeline" type="Line2D" parent="." unique_id=1847004056]
+points = PackedVector2Array(2, 2, 4530, 5)
+width = 361.215
+default_color = Color(1, 0, 0, 0.38431373)
 
 [connection signal="body_entered" from="eye_area" to="." method="_on_eye_area_body_entered"]
 [connection signal="body_exited" from="eye_area" to="." method="_on_eye_area_body_exited"]
