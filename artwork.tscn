@@ -6,6 +6,7 @@
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_3qcxw")
+metadata/_edit_group_ = true
 
 [node name="interact" type="Label" parent="." unique_id=233938177]
 offset_left = -4.0

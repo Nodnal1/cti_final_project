@@ -1,10 +1,47 @@
 [gd_scene format=3 uid="uid://c4qi1y03l7jwh"]
 
-[ext_resource type="Texture2D" uid="uid://b1w8ma4swht3k" path="res://icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://c73oiu5u1iv50" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://k027udxxf673" path="res://player_front.png" id="2_onrkg"]
+
+[sub_resource type="Animation" id="Animation_onrkg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.18151425]
+}
+
+[sub_resource type="Animation" id="Animation_i3pqv"]
+resource_name = "wobble"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.18151425, 0.18151425]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hqtel"]
+_data = {
+&"RESET": SubResource("Animation_onrkg"),
+&"wobble": SubResource("Animation_i3pqv")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ebgux"]
-size = Vector2(117, 122)
+size = Vector2(59, 100)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ebgux"]
 font_size = 64
@@ -12,16 +49,33 @@ font_size = 64
 [sub_resource type="LabelSettings" id="LabelSettings_onrkg"]
 font_size = 32
 
+[sub_resource type="Gradient" id="Gradient_onrkg"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 0.6745098, 0.6862745, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_onrkg"]
+gradient = SubResource("Gradient_onrkg")
+
+[sub_resource type="LabelSettings" id="LabelSettings_4ygjn"]
+font_size = 30
+
 [node name="player" type="CharacterBody2D" unique_id=897956585]
 collision_layer = 2
 collision_mask = 7
 script = ExtResource("1_onrkg")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1472281976]
-texture = ExtResource("1_4flbx")
+[node name="sprite" type="Sprite2D" parent="." unique_id=1472281976]
+position = Vector2(1, -4)
+rotation = -0.18151425
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_onrkg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="sprite" unique_id=321249411]
+libraries/ = SubResource("AnimationLibrary_hqtel")
+speed_scale = 10.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1780017552]
-position = Vector2(-0.5, -1)
+position = Vector2(5.5, 10)
 shape = SubResource("RectangleShape2D_ebgux")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=211531834]
@@ -41,3 +95,27 @@ offset_right = 226.0
 offset_bottom = 630.0
 text = "00/00"
 label_settings = SubResource("LabelSettings_onrkg")
+
+[node name="art_details" type="Node2D" parent="UI" unique_id=285228324]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/art_details" unique_id=441506603]
+position = Vector2(986.5, 580)
+scale = Vector2(4.484376, 1.4062505)
+texture = SubResource("GradientTexture2D_onrkg")
+
+[node name="art_name" type="Label" parent="UI/art_details" unique_id=194425525]
+offset_left = 853.0
+offset_top = 538.0
+offset_right = 1139.0
+offset_bottom = 626.0
+text = "Art Name"
+label_settings = SubResource("LabelSettings_4ygjn")
+
+[node name="art_info" type="Label" parent="UI/art_details" unique_id=520251691]
+offset_left = 853.0
+offset_top = 586.0
+offset_right = 1139.0
+offset_bottom = 674.0
+text = "$00     00ibs"
+label_settings = SubResource("LabelSettings_4ygjn")

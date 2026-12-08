@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://by8o6uhw4032w"]
+
+[ext_resource type="Script" uid="uid://btgeuexgt3ng4" path="res://market.gd" id="1_qy6h4"]
+
+[sub_resource type="Gradient" id="Gradient_n5ih4"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4ygjn"]
+gradient = SubResource("Gradient_n5ih4")
+
+[sub_resource type="LabelSettings" id="LabelSettings_dwbse"]
+font_size = 100
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4ygjn"]
+radius = 273.00183
+
+[sub_resource type="LabelSettings" id="LabelSettings_qy6h4"]
+font_size = 100
+
+[node name="market" type="Node2D" unique_id=90863221]
+script = ExtResource("1_qy6h4")
+
+[node name="seller" type="Sprite2D" parent="." unique_id=606356617]
+position = Vector2(65.25, -46.249992)
+scale = Vector2(3.7421875, 4.6171875)
+texture = SubResource("GradientTexture2D_4ygjn")
+
+[node name="bank" type="Label" parent="." unique_id=1815464295]
+offset_left = -164.0
+offset_top = -345.0
+offset_right = 306.0
+offset_bottom = -208.0
+text = "Bank: $00"
+label_settings = SubResource("LabelSettings_dwbse")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2072425211]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1444627066]
+position = Vector2(-26, -35)
+shape = SubResource("CircleShape2D_4ygjn")
+
+[node name="speed_upgrade" type="Button" parent="." unique_id=87488617]
+offset_left = 386.0
+offset_top = -223.0
+offset_right = 557.0
+offset_bottom = -64.0
+theme_override_font_sizes/font_size = 57
+text = "Speed+
+$"
+
+[node name="weight_upgrade2" type="Button" parent="." unique_id=249174109]
+offset_left = 382.0
+offset_top = -13.0
+offset_right = 747.0
+offset_bottom = 151.0
+theme_override_font_sizes/font_size = 57
+text = "Max Weight+
+$"
+
+[node name="stats" type="Label" parent="." unique_id=9655707]
+offset_left = -303.0
+offset_top = 403.0
+offset_right = 465.0
+offset_bottom = 680.0
+text = "--Player Stats--
+Speed - 1000
+Max Weight - 30"
+label_settings = SubResource("LabelSettings_qy6h4")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="pressed" from="speed_upgrade" to="." method="_on_speed_upgrade_pressed"]
+[connection signal="pressed" from="weight_upgrade2" to="." method="_on_weight_upgrade_2_pressed"]

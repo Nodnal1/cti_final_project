@@ -2,8 +2,9 @@ extends Area2D
 
 var entered = false
 var player = null
-@export var money : float = 1.0
-@export var weight : float = 1.0
+@export var artname : String = ''
+@export var money : float = 100.0
+@export var weight : float = 10.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -23,8 +24,10 @@ func _on_body_entered(body: Node2D) -> void:
 	if not entered:
 		player = body
 		entered = true
+		player.art_info(true,artname,money,weight)
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if entered:
 		entered = false
+		player.art_info(false)
