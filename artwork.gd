@@ -24,7 +24,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if not entered:
 		player = body
 		entered = true
-		player.art_info(true,artname,money,weight)
+		if visible:
+			player.art_info(true,artname,money,weight)
 
 
 func _on_body_exited(body: Node2D) -> void:

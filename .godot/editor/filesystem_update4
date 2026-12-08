@@ -1,7 +1,2 @@
-res://world.tscn
-res://market.gd
-res://market.tscn
 res://artwork.gd
-res://player.gd
-res://player.tscn
-res://artwork.tscn
+res://world.tscn
