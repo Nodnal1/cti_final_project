@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cfvdpy7djlo5s"]
 
 [ext_resource type="PackedScene" uid="uid://c4qi1y03l7jwh" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://cvoxw3hlykx8g" path="res://world.gd" id="1_ioo17"]
 [ext_resource type="PackedScene" uid="uid://ftekfxvmp6ae" path="res://disguise.tscn" id="2_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://si00lvkrqykc" path="res://guard.tscn" id="3_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://cdoujul8ag65" path="res://artwork.tscn" id="4_aqk2v"]
@@ -111,6 +112,7 @@ colors = PackedColorArray(0, 1, 1, 1)
 gradient = SubResource("Gradient_036b0")
 
 [node name="world" type="Node2D" unique_id=1853739684]
+script = ExtResource("1_ioo17")
 
 [node name="player" parent="." unique_id=897956585 instance=ExtResource("1_f3sb7")]
 position = Vector2(3811, 466)
@@ -177,7 +179,7 @@ shape = SubResource("RectangleShape2D_01xoy")
 position = Vector2(-3052, -1795)
 artname = "Micro Rush"
 money = 300.0
-weight = 5.0
+weight = 5000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="artwork_items/art2" unique_id=1880101268]
 position = Vector2(127.4999, 234.20566)
@@ -185,6 +187,21 @@ scale = Vector2(2.8700016, 2.9558868)
 texture = ExtResource("7_gbfbk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="artwork_items/art2" unique_id=1562624627]
+position = Vector2(119.5, 229.5)
+shape = SubResource("RectangleShape2D_01xoy")
+
+[node name="art7" parent="artwork_items" unique_id=1714487708 instance=ExtResource("4_aqk2v")]
+position = Vector2(-3052, -1795)
+artname = "Micro Rush"
+money = 300.0
+weight = 5000.0
+
+[node name="Sprite2D" type="Sprite2D" parent="artwork_items/art7" unique_id=856774227]
+position = Vector2(127.4999, 234.20566)
+scale = Vector2(2.8700016, 2.9558868)
+texture = ExtResource("7_gbfbk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="artwork_items/art7" unique_id=396525450]
 position = Vector2(119.5, 229.5)
 shape = SubResource("RectangleShape2D_01xoy")
 

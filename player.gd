@@ -5,7 +5,8 @@ extends CharacterBody2D
 @export var acceleration = 1
 var money = 0
 var weight = 0
-var max_weight = 30
+var max_weight = 300000
+var lives = 10
 
 
 var disguise = null
@@ -28,7 +29,7 @@ func get_input():
 	
 func _physics_process(delta: float) -> void:
 	$sprite/AnimationPlayer.speed_scale = velocity.length_squared() / 100000
-	print(velocity)
+
 	if disguise != null:
 		disguise.global_position = global_position
 	var direction = get_input()
@@ -38,7 +39,7 @@ func _physics_process(delta: float) -> void:
 		
 
 	if direction.length() > 0:
-		velocity = velocity.lerp(direction.normalized() * (speed - (weight * 20)), acceleration)
+		velocity = velocity.lerp(direction.normalized() * (speed - (weight * 20)/max_weight), acceleration)
 		
 
 	else:
@@ -55,6 +56,13 @@ func _physics_process(delta: float) -> void:
 
 
 	move_and_slide()
+func reset():
+	money = 0
+	weight = 0
+	lives -= 1
+	disguise = null
+	global_position = Vector2(3811,466)
+
 
 func play_ani():
 	if not $sprite/AnimationPlayer.is_playing():

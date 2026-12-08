@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dftw6pv78wwk5"]
+
+[ext_resource type="Texture2D" uid="uid://b1w8ma4swht3k" path="res://icon.svg" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://ubcxu47rbnfs" path="res://main_menu.gd" id="1_7vrkn"]
+
+[node name="main menu" type="Node2D" unique_id=419073293]
+script = ExtResource("1_7vrkn")
+
+[node name="logo" type="Sprite2D" parent="." unique_id=151977644]
+position = Vector2(581, 170)
+scale = Vector2(5.625, 1)
+texture = ExtResource("1_06t4h")
+
+[node name="play" type="Button" parent="." unique_id=1545517713]
+offset_left = 157.0
+offset_top = 478.0
+offset_right = 1061.0
+offset_bottom = 601.0
+text = "Start Looting"
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]

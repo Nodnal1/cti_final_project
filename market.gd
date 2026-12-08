@@ -4,6 +4,7 @@ var bank = 9999990
 var player
 var speed_cost = 25
 var weight_cost = 50
+var life_cost = 150
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player = get_parent().get_node('player')
@@ -13,8 +14,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	$bank.text = str('Bank: $',bank)
 	$speed_upgrade.text = str('Speed +250\n$',speed_cost)
+	$buy_life.text = str('+1 Life\n$',life_cost)
 	$weight_upgrade2.text = str('Max Weight +10\n$',weight_cost)
-	$stats.text = str('--Player Stats--\nSpeed - ',player.speed,'\nMax Weight - ',player.max_weight)
+	$stats.text = str('--Player Stats--\n      x',player.lives,'\nSpeed - ',player.speed,'\nMax Weight - ',player.max_weight)
 
 func sell():
 	bank += player.money
@@ -41,3 +43,10 @@ func _on_weight_upgrade_2_pressed() -> void:
 		bank -= weight_cost
 		player.max_weight += 10
 		weight_cost = round(weight_cost * 1.25)
+
+
+func _on_buy_life_pressed() -> void:
+	if bank >= life_cost:
+		bank -= life_cost
+		player.lives += 1
+		life_cost = round(life_cost * 2)

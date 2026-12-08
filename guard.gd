@@ -5,9 +5,11 @@ var player = null
 var detect_num = 0
 var caught = false
 @export var rot :float = 0
+var start
 
 
 func _ready() -> void:
+	start = global_position
 	$scan_line.rotation_degrees = rot
 	player = get_parent().get_node('player')
 	#$eye_area_sprite.rotation_degrees = rot
@@ -29,6 +31,7 @@ func _physics_process(delta: float) -> void:
 	
 	if detect_num >= 100:
 		caught = true
+		Music.change_track(preload("res://synth_theme.mp3"))
 	
 	#if not caught:
 	#	if $scan_line.get_collider(0) != null and $scan_line.get_collider(0).name == 'player':
@@ -62,4 +65,10 @@ func _process(delta: float) -> void:
 
 func _on_catch_area_body_entered(body: Node2D) -> void:
 	if body.name == 'player' and  caught:
-		get_tree().reload_current_scene()
+		get_parent().reset()
+
+
+func reset():
+	global_position = start
+	detect_num = 0
+	caught = false
