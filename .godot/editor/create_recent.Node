@@ -1,3 +1,7 @@
+PointLight2D
+CanvasModulate
+ColorRect
+TextureRect
 AudioStreamPlayer2D
 Button
 Sprite2D
@@ -9,7 +13,3 @@ AnimationPlayer
 Line2D
 TileMapLayer
 TileMap
-CanvasLayer
-ShapeCast2D
-RayCast2D
-ProgressBar

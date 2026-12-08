@@ -1,10 +1,3 @@
+res://gameover.tscn
+res://guard.tscn
 res://world.tscn
-res://world.gd
-res://guard.gd
-res://player.gd
-res://player.tscn
-res://market.tscn
-res://market.gd
-res://main_menu.gd
-res://main_menu.tscn
-res://music.gd

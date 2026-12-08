@@ -259,3 +259,6 @@ shape = SubResource("RectangleShape2D_01xoy")
 
 [node name="market" parent="." unique_id=90863221 instance=ExtResource("6_dwbse")]
 position = Vector2(4574, 414)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=121854855]
+color = Color(0.24840015, 0.24840018, 0.24840015, 1)

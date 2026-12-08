@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cd45yufdjtexd"]
+
+[ext_resource type="Texture2D" uid="uid://ddilsu85qt4n1" path="res://police_tape4.webp" id="1_kctv7"]
+[ext_resource type="Texture2D" uid="uid://dinjj8d4wwbgq" path="res://gameover_guard.webp" id="2_2nw6q"]
+[ext_resource type="Texture2D" uid="uid://bkif5gqnwtuy" path="res://gameover_player.webp" id="3_w3x71"]
+[ext_resource type="Texture2D" uid="uid://df025iuwny3ph" path="res://gameover_swear.webp" id="4_af4fq"]
+
+[node name="gameover" type="Node2D" unique_id=991111834]
+
+[node name="bg" type="ColorRect" parent="." unique_id=1219791206]
+offset_left = -125.0
+offset_top = -57.0
+offset_right = 1207.0
+offset_bottom = 715.0
+color = Color(0, 0.5921569, 0.9882353, 1)
+
+[node name="PoliceTape4" type="Sprite2D" parent="." unique_id=1500174260]
+position = Vector2(577.7778, 344)
+scale = Vector2(0.8972222, 0.8972222)
+texture = ExtResource("1_kctv7")
+
+[node name="GameoverGuard" type="Sprite2D" parent="." unique_id=2125745347]
+position = Vector2(596.00006, 350)
+scale = Vector2(0.8291667, 0.82916665)
+texture = ExtResource("2_2nw6q")
+
+[node name="GameoverPlayer" type="Sprite2D" parent="." unique_id=1833904955]
+position = Vector2(502.99997, 357.99997)
+scale = Vector2(0.829, 0.829)
+texture = ExtResource("3_w3x71")
+
+[node name="GameoverSwear" type="Sprite2D" parent="." unique_id=287314190]
+position = Vector2(397.99997, 420.99997)
+scale = Vector2(0.6263889, 0.6263889)
+texture = ExtResource("4_af4fq")

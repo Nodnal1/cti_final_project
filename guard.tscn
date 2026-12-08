@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://si00lvkrqykc"]
 
 [ext_resource type="Script" uid="uid://dm1rv1bh4a8mf" path="res://guard.gd" id="1_30cdx"]
-[ext_resource type="Texture2D" uid="uid://b1w8ma4swht3k" path="res://icon.svg" id="1_opr0s"]
+[ext_resource type="Texture2D" uid="uid://cor6nmbfghow2" path="res://guard_front.webp" id="2_30cdx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ebgux"]
 size = Vector2(116, 123)
@@ -26,9 +26,9 @@ gradient = SubResource("Gradient_30cdx")
 script = ExtResource("1_30cdx")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1917987868]
-self_modulate = Color(1, 0, 0, 1)
-position = Vector2(0, -1)
-texture = ExtResource("1_opr0s")
+position = Vector2(-9.536743e-06, -1.0000095)
+scale = Vector2(1.5300001, 1.5300001)
+texture = ExtResource("2_30cdx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=699645534]
 position = Vector2(0, -1.5)
@@ -68,7 +68,7 @@ texture = SubResource("GradientTexture2D_ebgux")
 [node name="eyeline" type="Line2D" parent="." unique_id=1847004056]
 points = PackedVector2Array(2, 2, 4530, 5)
 width = 361.215
-default_color = Color(1, 0, 0, 0.38431373)
+default_color = Color(1, 0.5647059, 0, 0.38431373)
 
 [connection signal="body_entered" from="eye_area" to="." method="_on_eye_area_body_entered"]
 [connection signal="body_exited" from="eye_area" to="." method="_on_eye_area_body_exited"]
