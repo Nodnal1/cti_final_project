@@ -13,8 +13,10 @@ func _process(delta: float) -> void:
 
 func reset():
 	Music.change_track(preload("res://mystery_theme.mp3"))
+	
 	for x in get_children():
 		if x.has_method('reset'):
 			x.reset()
 	for x in $artwork_items.get_children():
 		x.show()
+	$gameover.play()

@@ -12,10 +12,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$interact.visible = entered and player.disguise != self
+	
 	if Input.is_action_just_pressed("interact") and entered and visible:
 		if player.weight + weight < player.max_weight:
 			hide()
+			$pickup_sfx.play()
 			player.money += money
 			player.weight += weight
 

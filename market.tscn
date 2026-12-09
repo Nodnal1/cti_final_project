@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://btgeuexgt3ng4" path="res://market.gd" id="1_qy6h4"]
 [ext_resource type="Texture2D" uid="uid://cwni2j627vlo6" path="res://live_counter.png" id="2_n5ih4"]
+[ext_resource type="AudioStream" uid="uid://djn6sf1l8dqxm" path="res://BuyingUpgradeSFX.mp3" id="3_xtoqr"]
 
 [sub_resource type="Gradient" id="Gradient_n5ih4"]
 
@@ -83,6 +84,9 @@ label_settings = SubResource("LabelSettings_qy6h4")
 position = Vector2(-234, 622.00006)
 scale = Vector2(1.45, 1.45)
 texture = ExtResource("2_n5ih4")
+
+[node name="buy_sfx" type="AudioStreamPlayer2D" parent="." unique_id=530437266]
+stream = ExtResource("3_xtoqr")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="pressed" from="speed_upgrade" to="." method="_on_speed_upgrade_pressed"]

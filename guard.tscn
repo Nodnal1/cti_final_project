@@ -2,6 +2,44 @@
 
 [ext_resource type="Script" uid="uid://dm1rv1bh4a8mf" path="res://guard.gd" id="1_30cdx"]
 [ext_resource type="Texture2D" uid="uid://cor6nmbfghow2" path="res://guard_front.webp" id="2_30cdx"]
+[ext_resource type="AudioStream" uid="uid://b605dktyn4n7k" path="res://GuardSeesYouSFX.mp3" id="3_aoykg"]
+
+[sub_resource type="Animation" id="Animation_30cdx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_aoykg"]
+resource_name = "wobble"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.4363323129985824, 0.4363323129985824]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cruxe"]
+_data = {
+&"RESET": SubResource("Animation_30cdx"),
+&"wobble": SubResource("Animation_aoykg")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ebgux"]
 size = Vector2(116, 123)
@@ -23,12 +61,17 @@ colors = PackedColorArray(1, 0.4862745, 0, 0.34509805)
 gradient = SubResource("Gradient_30cdx")
 
 [node name="guard" type="CharacterBody2D" unique_id=419870908]
+collision_mask = 7
 script = ExtResource("1_30cdx")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1917987868]
+[node name="sprite" type="Sprite2D" parent="." unique_id=1917987868]
 position = Vector2(-9.536743e-06, -1.0000095)
 scale = Vector2(1.5300001, 1.5300001)
 texture = ExtResource("2_30cdx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="sprite" unique_id=1623668541]
+libraries/ = SubResource("AnimationLibrary_cruxe")
+speed_scale = 4.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=699645534]
 position = Vector2(0, -1.5)
@@ -48,6 +91,7 @@ position = Vector2(437, 407.75)
 shape = SubResource("RectangleShape2D_01xoy")
 
 [node name="catch_area" type="Area2D" parent="." unique_id=1648666485]
+visible = false
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="catch_area" unique_id=908841104]
@@ -66,9 +110,13 @@ scale = Vector2(75.21875, 4.703125)
 texture = SubResource("GradientTexture2D_ebgux")
 
 [node name="eyeline" type="Line2D" parent="." unique_id=1847004056]
-points = PackedVector2Array(2, 2, 4530, 5)
+points = PackedVector2Array(2, 2, 2408, -2)
 width = 361.215
 default_color = Color(1, 0.5647059, 0, 0.38431373)
+
+[node name="caught_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1312740811]
+stream = ExtResource("3_aoykg")
+volume_db = 8.0
 
 [connection signal="body_entered" from="eye_area" to="." method="_on_eye_area_body_entered"]
 [connection signal="body_exited" from="eye_area" to="." method="_on_eye_area_body_exited"]

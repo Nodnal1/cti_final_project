@@ -61,7 +61,7 @@ func reset():
 	weight = 0
 	lives -= 1
 	disguise = null
-	global_position = Vector2(3811,466)
+	global_position = Vector2(10744,-4235)
 
 
 func play_ani():

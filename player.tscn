@@ -61,7 +61,7 @@ font_size = 30
 
 [node name="player" type="CharacterBody2D" unique_id=897956585]
 collision_layer = 2
-collision_mask = 7
+collision_mask = 3
 script = ExtResource("1_onrkg")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=1472281976]

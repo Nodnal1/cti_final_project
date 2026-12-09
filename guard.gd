@@ -21,23 +21,30 @@ func _physics_process(delta: float) -> void:
 	$detection.value = detect_num
 	
 	if detect_num >0 or caught:
-		look_at(player.global_position)
+		$scan_line.look_at(player.global_position)
 		rotation_degrees += rot
-	else:
-		rotate(0.008)
-		#rotation = lerp(rotation,0.0,0.1)
 		
-	#rotation = lerp(rotation,rot,0.1)
+	else:
+		$scan_line.rotate(0.008)
+		$sprite/AnimationPlayer.stop()
+		$sprite.rotation = 0
+	
+	if $scan_line.rotation_degrees >= 360:
+		$scan_line.rotation_degrees = 0
+		
+	if $scan_line.rotation_degrees > 315 or $scan_line.rotation_degrees < 45:
+		$sprite.texture = preload("res://guard_right.webp")
+	elif $scan_line.rotation_degrees > 45 and $scan_line.rotation_degrees < 135:
+		$sprite.texture = preload("res://guard_front.webp")
+	elif $scan_line.rotation_degrees > 135 and $scan_line.rotation_degrees < 225:
+		$sprite.texture = preload("res://guard_left.webp")
+	elif $scan_line.rotation_degrees > 225 and $scan_line.rotation_degrees < 315:
+		$sprite.texture = preload("res://guard_back.webp")
 	
 	if detect_num >= 100:
 		caught = true
+		play_ani()
 		Music.change_track(preload("res://synth_theme.mp3"))
-	
-	#if not caught:
-	#	if $scan_line.get_collider(0) != null and $scan_line.get_collider(0).name == 'player':
-	#		player = $scan_line.get_collider(0)
-	#	else:
-	#		player = nullW
 	
 	if not $scan_line.is_colliding():
 		detect_num = 0
@@ -69,6 +76,14 @@ func _on_catch_area_body_entered(body: Node2D) -> void:
 
 
 func reset():
-	global_position = start
+	$scan_line.enabled = false
 	detect_num = 0
 	caught = false
+	global_position = start
+	$scan_line.enabled = true
+
+	
+func play_ani():
+	if not $sprite/AnimationPlayer.is_playing():
+		$caught_sfx.play()
+		$sprite/AnimationPlayer.play("wobble")

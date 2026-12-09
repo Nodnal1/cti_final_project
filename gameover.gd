@@ -11,4 +11,8 @@ func _process(delta: float) -> void:
 	pass
 
 func play():
-	show()
+	$UI.show()
+	$caught_sfx.play()
+	$UI/AnimationPlayer.play("game_over")
+	await $UI/AnimationPlayer.animation_finished
+	$UI.hide()

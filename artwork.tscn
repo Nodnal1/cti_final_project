@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cdoujul8ag65"]
 
 [ext_resource type="Script" uid="uid://dq8tb2y4kwel3" path="res://artwork.gd" id="1_3qcxw"]
+[ext_resource type="AudioStream" uid="uid://cnpubsula40i6" path="res://PickupSFX.mp3" id="2_b82wm"]
 
 [node name="artwork_area" type="Area2D" unique_id=391106634]
 collision_layer = 0
@@ -8,12 +9,9 @@ collision_mask = 2
 script = ExtResource("1_3qcxw")
 metadata/_edit_group_ = true
 
-[node name="interact" type="Label" parent="." unique_id=233938177]
-offset_left = -4.0
-offset_top = -39.0
-offset_right = 36.0
-offset_bottom = -16.0
-text = "E"
+[node name="pickup_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1895380042]
+stream = ExtResource("2_b82wm")
+volume_db = 19.439
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

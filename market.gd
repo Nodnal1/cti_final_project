@@ -36,6 +36,7 @@ func _on_speed_upgrade_pressed() -> void:
 		bank -= speed_cost
 		player.speed += 250
 		speed_cost = round(speed_cost * 1.5)
+		$buy_sfx.play()
 
 
 func _on_weight_upgrade_2_pressed() -> void:
@@ -43,6 +44,7 @@ func _on_weight_upgrade_2_pressed() -> void:
 		bank -= weight_cost
 		player.max_weight += 10
 		weight_cost = round(weight_cost * 1.25)
+		$buy_sfx.play()
 
 
 func _on_buy_life_pressed() -> void:
@@ -50,3 +52,4 @@ func _on_buy_life_pressed() -> void:
 		bank -= life_cost
 		player.lives += 1
 		life_cost = round(life_cost * 2)
+		$buy_sfx.play()
