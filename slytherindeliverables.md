@@ -10,6 +10,6 @@
 
 6. [README.md](README.md)
 
-7. [AI-Usage Statement](AIUsageStatement.pdf)'
+7. [AI-Usage Statement](AIUsageStatement.pdf)
 
-8. [Canva Link](canva.md)
+8. [Canva Link](canva.md), Canva File
