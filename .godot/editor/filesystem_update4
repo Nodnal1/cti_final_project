@@ -1,10 +1,7 @@
 res://world.tscn
+res://player.tscn
 res://main_menu.tscn
-res://victory.gd
-res://world.gd
+res://disguise.tscn
 res://victory.tscn
-res://player.gd
 res://defeat.tscn
 res://market.tscn
-res://player.tscn
-res://market.gd
