@@ -1,6 +1,6 @@
 1. [Project Proposal](ProjectProposal.pdf)
 
-2. [Trello Task Board](trelloTaskboard.md)
+2. [Trello Task Board](trelloTaskBoard.md)
 
 3. [Standup Meeting Log](https://waketechedu-my.sharepoint.com/:x:/g/personal/etgardner_waketech_edu/IQBhZ3M2Qbv4R4q52tHfs-pLATf4zKAh0bpJUKRYSoWcI4s?e=wqM2hq)
 
