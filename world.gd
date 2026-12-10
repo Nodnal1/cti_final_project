@@ -25,11 +25,15 @@ func reset():
 func _on_teleport_1_body_entered(body: Node2D) -> void:
 	if body.name == 'player':
 		body.global_position = Vector2(11923,-4610)
+		if $artwork_items/holy_grail.visible == false:
+			$victory.show()
 
 
 func _on_teleport_2_body_entered(body: Node2D) -> void:
 	if body.name == 'player':
 		body.global_position = Vector2(7646,-1253)
+
+
 
 func guard_level_up():
 	for x in get_children():

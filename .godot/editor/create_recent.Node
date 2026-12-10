@@ -1,5 +1,6 @@
-AnimationPlayer
+Button
 Label
+AnimationPlayer
 ColorRect
 Node2D
 Sprite2D

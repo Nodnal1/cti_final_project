@@ -60,6 +60,8 @@ func reset():
 	money = 0
 	weight = 0
 	lives -= 1
+	if lives <= 0:
+		get_parent().get_node('defeat').show()
 	disguise = null
 	global_position = Vector2(11923,-4610)
 

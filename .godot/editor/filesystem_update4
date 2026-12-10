@@ -1,5 +1,10 @@
+res://world.tscn
 res://main_menu.tscn
-res://gameover.tscn
-res://guard.gd
-res://guard.tscn
+res://victory.gd
+res://world.gd
+res://victory.tscn
 res://player.gd
+res://defeat.tscn
+res://market.tscn
+res://player.tscn
+res://market.gd

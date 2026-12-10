@@ -1,6 +1,6 @@
 extends Node2D
 
-var bank = 99990
+var bank = 0
 var player
 var speed_cost = 250
 var weight_cost = 500
