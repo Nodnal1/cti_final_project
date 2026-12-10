@@ -38,8 +38,13 @@
 [ext_resource type="Texture2D" uid="uid://cj1840ghhbid6" path="res://artwork/bird.png" id="27_yx0jh"]
 [ext_resource type="PackedScene" uid="uid://ccgxyc6u64yn8" path="res://defeat.tscn" id="28_o3ebs"]
 [ext_resource type="Texture2D" uid="uid://dira48p5b6dh2" path="res://artwork/artifact1.png" id="32_1ew0l"]
+[ext_resource type="Texture2D" uid="uid://b7pajxivop8i" path="res://artwork/statue2.webp" id="32_7qk3m"]
 [ext_resource type="Texture2D" uid="uid://d0fmhcp6ey0ja" path="res://artwork/empty_fountain.png" id="33_ryup7"]
+[ext_resource type="Texture2D" uid="uid://cvmtiei0qt3s3" path="res://artwork/statue5.webp" id="33_xpnt2"]
+[ext_resource type="Texture2D" uid="uid://cojkkw5erifra" path="res://artwork/statue4.webp" id="34_ruyqm"]
 [ext_resource type="Texture2D" uid="uid://drllfljlfat" path="res://artwork/full_fountain.png" id="34_ytpkv"]
+[ext_resource type="Texture2D" uid="uid://kal84d733xys" path="res://artwork/statue3.webp" id="35_fnoqa"]
+[ext_resource type="Texture2D" uid="uid://sx8nc6faapwn" path="res://artwork/holy_grail.webp" id="39_xpnt2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dwbse"]
 texture = ExtResource("5_036b0")
@@ -106,24 +111,19 @@ size = Vector2(859, 779.5)
 size = Vector2(1041, 999)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k83mh"]
-size = Vector2(1041, 999)
+size = Vector2(661, 728)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qktwf"]
-size = Vector2(1041, 999)
+size = Vector2(754, 827)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bh8nc"]
-size = Vector2(1041, 999)
+size = Vector2(658, 754)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jjr1n"]
-size = Vector2(1041, 999)
+size = Vector2(674, 758)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ryup7"]
 size = Vector2(611, 837)
-
-[sub_resource type="Gradient" id="Gradient_bo7i5"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_bo7i5"]
-gradient = SubResource("Gradient_bo7i5")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4h6ng"]
 size = Vector2(549, 535)
@@ -610,9 +610,9 @@ shape = SubResource("RectangleShape2D_01xoy")
 
 [node name="statue1" parent="artwork_items" unique_id=469368930 instance=ExtResource("4_aqk2v")]
 position = Vector2(4303, -1199)
-artname = "Angry"
-money = 1000.0
-weight = 20.0
+artname = "Winged"
+money = 20000.0
+weight = 1000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="artwork_items/statue1" unique_id=1467838678]
 position = Vector2(1, 244)
@@ -625,62 +625,62 @@ shape = SubResource("RectangleShape2D_o3ebs")
 
 [node name="statue2" parent="artwork_items" unique_id=578069293 instance=ExtResource("4_aqk2v")]
 position = Vector2(5869, -558)
-artname = "Angry"
-money = 1000.0
-weight = 20.0
+artname = "L"
+money = 12000.0
+weight = 750.0
 
 [node name="Sprite2D" type="Sprite2D" parent="artwork_items/statue2" unique_id=431448705]
-position = Vector2(1, 244)
+position = Vector2(116, 234)
 scale = Vector2(4.6450005, 4.6450005)
-texture = ExtResource("22_jjr1n")
+texture = ExtResource("32_7qk3m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="artwork_items/statue2" unique_id=1303460746]
-position = Vector2(70, 456)
+position = Vector2(82.5, 486)
 shape = SubResource("RectangleShape2D_k83mh")
 
 [node name="statue3" parent="artwork_items" unique_id=506338919 instance=ExtResource("4_aqk2v")]
 position = Vector2(2536, -629)
-artname = "Angry"
-money = 1000.0
-weight = 20.0
+artname = "tiredness"
+money = 9999.0
+weight = 850.0
 
 [node name="Sprite2D" type="Sprite2D" parent="artwork_items/statue3" unique_id=233747930]
-position = Vector2(1, 244)
+position = Vector2(100, 276)
 scale = Vector2(4.6450005, 4.6450005)
-texture = ExtResource("22_jjr1n")
+texture = ExtResource("33_xpnt2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="artwork_items/statue3" unique_id=1057067715]
-position = Vector2(70, 456)
+position = Vector2(87, 513.5)
 shape = SubResource("RectangleShape2D_qktwf")
 
 [node name="statue4" parent="artwork_items" unique_id=36143737 instance=ExtResource("4_aqk2v")]
 position = Vector2(2510, -1664)
-artname = "Angry"
-money = 1000.0
-weight = 20.0
+artname = "Big Back"
+money = 50000.0
+weight = 1999.0
 
 [node name="Sprite2D" type="Sprite2D" parent="artwork_items/statue4" unique_id=1880076511]
-position = Vector2(1, 244)
+position = Vector2(127, 294)
 scale = Vector2(4.6450005, 4.6450005)
-texture = ExtResource("22_jjr1n")
+texture = ExtResource("34_ruyqm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="artwork_items/statue4" unique_id=1405586741]
-position = Vector2(70, 456)
+position = Vector2(98, 561)
 shape = SubResource("RectangleShape2D_bh8nc")
 
 [node name="statue5" parent="artwork_items" unique_id=1391084856 instance=ExtResource("4_aqk2v")]
 position = Vector2(5869, -1634)
-artname = "Statue"
+artname = "Ohio"
 money = 10000.0
 weight = 550.0
 
 [node name="Sprite2D" type="Sprite2D" parent="artwork_items/statue5" unique_id=1544591918]
-position = Vector2(1, 244)
+position = Vector2(94, 344)
 scale = Vector2(4.6450005, 4.6450005)
-texture = ExtResource("22_jjr1n")
+texture = ExtResource("35_fnoqa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="artwork_items/statue5" unique_id=1763720393]
-position = Vector2(70, 456)
+position = Vector2(87, 525)
 shape = SubResource("RectangleShape2D_jjr1n")
 
 [node name="artifact1" parent="artwork_items" unique_id=1409265175 instance=ExtResource("4_aqk2v")]
@@ -735,9 +735,9 @@ money = 9999999.0
 weight = 20.0
 
 [node name="Sprite2D" type="Sprite2D" parent="artwork_items/holy_grail" unique_id=1804247013]
-position = Vector2(87, 379)
-scale = Vector2(4.6450005, 4.6450005)
-texture = SubResource("GradientTexture2D_bo7i5")
+position = Vector2(94.999985, 443)
+scale = Vector2(1.4137508, 1.4137508)
+texture = ExtResource("39_xpnt2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="artwork_items/holy_grail" unique_id=923540761]
 position = Vector2(87.5, 646.5)

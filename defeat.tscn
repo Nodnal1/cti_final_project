@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccgxyc6u64yn8"]
 
 [ext_resource type="Script" uid="uid://dngdyn0sjasf5" path="res://victory.gd" id="1_888is"]
+[ext_resource type="Texture2D" uid="uid://bw0u5mshfjp83" path="res://failure.webp" id="2_frb4q"]
 
 [sub_resource type="Gradient" id="Gradient_888is"]
 colors = PackedColorArray(0, 0, 1, 1, 0, 0.5882353, 0.47058824, 1)
@@ -12,7 +13,7 @@ height = 128
 fill_to = Vector2(0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ebgux"]
-font_size = 200
+font_size = 180
 outline_size = 37
 outline_color = Color(0, 0, 0, 1)
 
@@ -52,6 +53,7 @@ offset_bottom = 715.0
 texture = SubResource("GradientTexture2D_frb4q")
 
 [node name="victory" type="Label" parent="UI" unique_id=1919333839]
+visible = false
 offset_top = -40.0
 offset_right = 1151.0
 offset_bottom = 233.0
@@ -59,7 +61,12 @@ text = "Arrested"
 label_settings = SubResource("LabelSettings_ebgux")
 horizontal_alignment = 1
 
+[node name="Failure" type="Sprite2D" parent="UI" unique_id=1175018975]
+position = Vector2(544, 356)
+texture = ExtResource("2_frb4q")
+
 [node name="victory2" type="Label" parent="UI" unique_id=899961661]
+visible = false
 offset_left = -4.0
 offset_top = 209.0
 offset_right = 1147.0
@@ -69,10 +76,10 @@ label_settings = SubResource("LabelSettings_v31sk")
 horizontal_alignment = 1
 
 [node name="quit" type="Button" parent="UI" unique_id=552961847]
-offset_left = 219.0
-offset_top = 561.0
-offset_right = 859.0
-offset_bottom = 635.0
+offset_left = 551.0
+offset_top = 552.0
+offset_right = 1047.0
+offset_bottom = 626.0
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_888is")
 theme_override_styles/hover = SubResource("StyleBoxFlat_frb4q")

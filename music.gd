@@ -10,7 +10,6 @@ func _ready() -> void:
 	music_player.stream = preload("res://main_menu_theme.mp3")
 	music_player.autoplay = true
 	music_player.playing = true
-	music_player.bus = 'music'
 	music_player.attenuation =0
 	music_player.volume_db = 5
 	music_player.max_distance = 99999999999
@@ -29,6 +28,5 @@ func change_track(track):
 		music_player.stream = track
 		music_player.autoplay = true
 		music_player.playing = true
-		music_player.bus = 'music'
 		music_player.attenuation =0
 		print('music playing')
