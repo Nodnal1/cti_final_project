@@ -20,3 +20,20 @@ func reset():
 	for x in $artwork_items.get_children():
 		x.show()
 	$gameover.play()
+
+
+func _on_teleport_1_body_entered(body: Node2D) -> void:
+	if body.name == 'player':
+		body.global_position = Vector2(11923,-4610)
+
+
+func _on_teleport_2_body_entered(body: Node2D) -> void:
+	if body.name == 'player':
+		body.global_position = Vector2(7646,-1253)
+
+func guard_level_up():
+	for x in get_children():
+		if 'guard' in x.name:
+			x.speed *= 1.5
+			x.scale *= 1.25
+			x.target += 800

@@ -1,21 +1,145 @@
 [gd_scene format=3 uid="uid://dftw6pv78wwk5"]
 
-[ext_resource type="Texture2D" uid="uid://b1w8ma4swht3k" path="res://icon.svg" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://ubcxu47rbnfs" path="res://main_menu.gd" id="1_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://5n5rve80n07f" path="res://logo.png" id="2_7vrkn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vs0ra"]
+font_size = 64
+
+[sub_resource type="Animation" id="Animation_7vrkn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("names:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_fu7sn"]
+resource_name = "start"
+length = 1.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("names:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jix8l"]
+_data = {
+&"RESET": SubResource("Animation_7vrkn"),
+&"start": SubResource("Animation_fu7sn")
+}
 
 [node name="main menu" type="Node2D" unique_id=419073293]
 script = ExtResource("1_7vrkn")
 
+[node name="bg" type="ColorRect" parent="." unique_id=1123299387]
+offset_left = -125.0
+offset_top = -57.0
+offset_right = 1207.0
+offset_bottom = 715.0
+color = Color(5.896017e-07, 0.20094761, 0.29439855, 1)
+
 [node name="logo" type="Sprite2D" parent="." unique_id=151977644]
-position = Vector2(581, 170)
-scale = Vector2(5.625, 1)
-texture = ExtResource("1_06t4h")
+position = Vector2(581, 401.99997)
+scale = Vector2(0.1861667, 0.1861667)
+texture = ExtResource("2_7vrkn")
 
 [node name="play" type="Button" parent="." unique_id=1545517713]
-offset_left = 157.0
-offset_top = 478.0
-offset_right = 1061.0
+offset_left = 417.0
+offset_top = 528.0
+offset_right = 623.0
 offset_bottom = 601.0
 text = "Start Looting"
+
+[node name="opening credits" type="Node2D" parent="." unique_id=1754955485]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="opening credits" unique_id=868505001]
+offset_left = -119.0
+offset_top = -56.0
+offset_right = 1252.0
+offset_bottom = 721.0
+color = Color(0, 0, 0, 1)
+
+[node name="names" type="Label" parent="opening credits" unique_id=1465036768]
+offset_left = 357.0
+offset_top = -2.0
+offset_right = 755.0
+offset_bottom = 652.0
+text = "Landon
+Harrison
+Daria
+Raven
+Jayden"
+label_settings = SubResource("LabelSettings_vs0ra")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="opening credits" unique_id=351509588]
+libraries/ = SubResource("AnimationLibrary_jix8l")
+autoplay = &"start"
 
 [connection signal="pressed" from="play" to="." method="_on_play_pressed"]

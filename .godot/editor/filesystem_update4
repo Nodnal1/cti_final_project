@@ -1,1 +1,5 @@
-res://world.tscn
+res://main_menu.tscn
+res://gameover.tscn
+res://guard.gd
+res://guard.tscn
+res://player.gd

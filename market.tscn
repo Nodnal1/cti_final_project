@@ -2,35 +2,34 @@
 
 [ext_resource type="Script" uid="uid://btgeuexgt3ng4" path="res://market.gd" id="1_qy6h4"]
 [ext_resource type="Texture2D" uid="uid://cwni2j627vlo6" path="res://live_counter.png" id="2_n5ih4"]
+[ext_resource type="Texture2D" uid="uid://8p2uejknf7eo" path="res://shady_guy.png" id="2_qd2tk"]
 [ext_resource type="AudioStream" uid="uid://djn6sf1l8dqxm" path="res://BuyingUpgradeSFX.mp3" id="3_xtoqr"]
-
-[sub_resource type="Gradient" id="Gradient_n5ih4"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_4ygjn"]
-gradient = SubResource("Gradient_n5ih4")
 
 [sub_resource type="LabelSettings" id="LabelSettings_dwbse"]
 font_size = 100
+outline_size = 72
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4ygjn"]
-radius = 273.00183
+radius = 524.6837
 
 [sub_resource type="LabelSettings" id="LabelSettings_qy6h4"]
 font_size = 100
+outline_size = 72
+outline_color = Color(0, 0, 0, 1)
 
 [node name="market" type="Node2D" unique_id=90863221]
 script = ExtResource("1_qy6h4")
 
 [node name="seller" type="Sprite2D" parent="." unique_id=606356617]
 position = Vector2(65.25, -46.249992)
-scale = Vector2(3.7421875, 4.6171875)
-texture = SubResource("GradientTexture2D_4ygjn")
+texture = ExtResource("2_qd2tk")
 
 [node name="bank" type="Label" parent="." unique_id=1815464295]
-offset_left = -164.0
-offset_top = -345.0
-offset_right = 306.0
-offset_bottom = -208.0
+offset_left = -205.0
+offset_top = -633.0
+offset_right = 265.0
+offset_bottom = -496.0
 text = "Bank: $00"
 label_settings = SubResource("LabelSettings_dwbse")
 
@@ -59,6 +58,33 @@ offset_bottom = -271.0
 theme_override_font_sizes/font_size = 57
 text = "+1 Life
 $"
+
+[node name="key1" type="Button" parent="." unique_id=1333119469]
+offset_left = -1808.0
+offset_top = 637.0
+offset_right = -1599.0
+offset_bottom = 801.0
+theme_override_font_sizes/font_size = 57
+text = "Key1
+$5000"
+
+[node name="key2" type="Button" parent="." unique_id=1471644641]
+offset_left = -1527.0
+offset_top = 637.0
+offset_right = -1318.0
+offset_bottom = 801.0
+theme_override_font_sizes/font_size = 57
+text = "Key2
+$10000"
+
+[node name="key3" type="Button" parent="." unique_id=2006178254]
+offset_left = -1260.0
+offset_top = 637.0
+offset_right = -1051.0
+offset_bottom = 801.0
+theme_override_font_sizes/font_size = 57
+text = "Key3
+$50000"
 
 [node name="weight_upgrade2" type="Button" parent="." unique_id=249174109]
 offset_left = 382.0
@@ -91,4 +117,7 @@ stream = ExtResource("3_xtoqr")
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="pressed" from="speed_upgrade" to="." method="_on_speed_upgrade_pressed"]
 [connection signal="pressed" from="buy_life" to="." method="_on_buy_life_pressed"]
+[connection signal="pressed" from="key1" to="." method="_on_key_1_pressed"]
+[connection signal="pressed" from="key2" to="." method="_on_key_2_pressed"]
+[connection signal="pressed" from="key3" to="." method="_on_key_3_pressed"]
 [connection signal="pressed" from="weight_upgrade2" to="." method="_on_weight_upgrade_2_pressed"]

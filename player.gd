@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export var acceleration = 1
 var money = 0
 var weight = 0
-var max_weight = 300000
+var max_weight = 30
 var lives = 10
 
 
@@ -61,7 +61,7 @@ func reset():
 	weight = 0
 	lives -= 1
 	disguise = null
-	global_position = Vector2(10744,-4235)
+	global_position = Vector2(11923,-4610)
 
 
 func play_ani():
