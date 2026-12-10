@@ -6,6 +6,11 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ebgux"]
 size = Vector2(162, 157)
 
+[sub_resource type="LabelSettings" id="LabelSettings_7vrkn"]
+font_size = 31
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
 [node name="disguise" type="Node2D" unique_id=241804254]
 script = ExtResource("1_j7j8k")
 
@@ -21,11 +26,12 @@ position = Vector2(-1, 1)
 shape = SubResource("RectangleShape2D_ebgux")
 
 [node name="interact" type="Label" parent="." unique_id=2134964473]
-offset_left = -4.0
-offset_top = -64.0
-offset_right = 5.0
-offset_bottom = -41.0
+offset_left = -7.0
+offset_top = -94.0
+offset_right = 10.0
+offset_bottom = -50.0
 text = "E"
+label_settings = SubResource("LabelSettings_7vrkn")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

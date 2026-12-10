@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://cwni2j627vlo6" path="res://live_counter.png" id="2_n5ih4"]
 [ext_resource type="Texture2D" uid="uid://8p2uejknf7eo" path="res://shady_guy.png" id="2_qd2tk"]
 [ext_resource type="AudioStream" uid="uid://djn6sf1l8dqxm" path="res://BuyingUpgradeSFX.mp3" id="3_xtoqr"]
+[ext_resource type="Texture2D" uid="uid://bpc3o1p187obs" path="res://bronze_key.png" id="5_wxot4"]
+[ext_resource type="Texture2D" uid="uid://b1yw35ntsyorc" path="res://silver_key.png" id="6_trd8k"]
+[ext_resource type="Texture2D" uid="uid://kmaolf7vd04b" path="res://gold_key.png" id="7_2pf0u"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dwbse"]
 font_size = 100
@@ -122,10 +125,11 @@ position = Vector2(-26, -35)
 shape = SubResource("CircleShape2D_4ygjn")
 
 [node name="speed_upgrade" type="Button" parent="." unique_id=87488617]
-offset_left = 386.0
-offset_top = -223.0
-offset_right = 557.0
-offset_bottom = -64.0
+offset_left = 587.0
+offset_top = -81.0
+offset_right = 798.0
+offset_bottom = 85.0
+scale = Vector2(2, 2)
 theme_override_font_sizes/font_size = 57
 theme_override_styles/normal = SubResource("StyleBoxFlat_7vrkn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_lis8a")
@@ -133,10 +137,11 @@ text = "Speed+
 $"
 
 [node name="buy_life" type="Button" parent="." unique_id=373702476]
-offset_left = 398.0
-offset_top = -435.0
-offset_right = 607.0
-offset_bottom = -271.0
+offset_left = 599.0
+offset_top = -473.0
+offset_right = 808.0
+offset_bottom = -307.0
+scale = Vector2(2, 2)
 theme_override_font_sizes/font_size = 57
 theme_override_styles/normal = SubResource("StyleBoxFlat_7vrkn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_o0piy")
@@ -144,43 +149,47 @@ text = "+1 Life
 $"
 
 [node name="key1" type="Button" parent="." unique_id=1333119469]
-offset_left = -1808.0
-offset_top = 637.0
-offset_right = -1599.0
-offset_bottom = 801.0
+offset_left = -2821.0002
+offset_top = 309.0
+offset_right = -2612.0002
+offset_bottom = 475.0
+scale = Vector2(2, 2)
 theme_override_font_sizes/font_size = 57
 theme_override_styles/normal = SubResource("StyleBoxFlat_qd2tk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ujdo4")
-text = "Key1
+text = "
 $5000"
 
 [node name="key2" type="Button" parent="." unique_id=1471644641]
-offset_left = -1527.0
-offset_top = 637.0
-offset_right = -1318.0
-offset_bottom = 801.0
+offset_left = -2201.0002
+offset_top = 305.0
+offset_right = -1992.0002
+offset_bottom = 471.0
+scale = Vector2(2, 2)
 theme_override_font_sizes/font_size = 57
 theme_override_styles/normal = SubResource("StyleBoxFlat_7j2r1")
 theme_override_styles/hover = SubResource("StyleBoxFlat_wxot4")
-text = "Key2
+text = "
 $10000"
 
 [node name="key3" type="Button" parent="." unique_id=2006178254]
-offset_left = -1260.0
-offset_top = 637.0
-offset_right = -1051.0
-offset_bottom = 801.0
+offset_left = -1529.0
+offset_top = 305.0
+offset_right = -1320.0
+offset_bottom = 471.0
+scale = Vector2(2, 2)
 theme_override_font_sizes/font_size = 57
 theme_override_styles/normal = SubResource("StyleBoxFlat_trd8k")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2pf0u")
-text = "Key3
+text = "
 $50000"
 
 [node name="weight_upgrade2" type="Button" parent="." unique_id=249174109]
-offset_left = 382.0
-offset_top = -13.0
-offset_right = 747.0
-offset_bottom = 151.0
+offset_left = 440.0
+offset_top = 279.0
+offset_right = 807.0
+offset_bottom = 445.0
+scale = Vector2(2, 2)
 theme_override_font_sizes/font_size = 57
 theme_override_styles/normal = SubResource("StyleBoxFlat_7vrkn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_sidwd")
@@ -205,6 +214,21 @@ texture = ExtResource("2_n5ih4")
 
 [node name="buy_sfx" type="AudioStreamPlayer2D" parent="." unique_id=530437266]
 stream = ExtResource("3_xtoqr")
+
+[node name="keyimg" type="Sprite2D" parent="." unique_id=1438554809]
+position = Vector2(-2658.9998, 416)
+scale = Vector2(3.39, 3.39)
+texture = ExtResource("5_wxot4")
+
+[node name="keyimg2" type="Sprite2D" parent="." unique_id=333824199]
+position = Vector2(-2018.9998, 416)
+scale = Vector2(3.39, 3.39)
+texture = ExtResource("6_trd8k")
+
+[node name="keyimg3" type="Sprite2D" parent="." unique_id=1255451624]
+position = Vector2(-1330.9998, 416)
+scale = Vector2(3.39, 3.39)
+texture = ExtResource("7_2pf0u")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="pressed" from="speed_upgrade" to="." method="_on_speed_upgrade_pressed"]
