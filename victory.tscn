@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bwgw0nl5umm5s"]
+
+[ext_resource type="Script" uid="uid://dngdyn0sjasf5" path="res://victory.gd" id="1_7bnjr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ebgux"]
+font_size = 200
+
+[sub_resource type="LabelSettings" id="LabelSettings_v31sk"]
+font_size = 50
+
+[node name="victory" type="Node2D" unique_id=296181136]
+script = ExtResource("1_7bnjr")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=656685711]
+layer = 2
+
+[node name="bg" type="ColorRect" parent="UI" unique_id=98310640]
+offset_left = -125.0
+offset_top = -57.0
+offset_right = 1227.0
+offset_bottom = 715.0
+color = Color(0.79607844, 0.5568628, 0, 1)
+
+[node name="victory" type="Label" parent="UI" unique_id=1919333839]
+offset_top = -40.0
+offset_right = 1151.0
+offset_bottom = 233.0
+text = "Victory"
+label_settings = SubResource("LabelSettings_ebgux")
+horizontal_alignment = 1
+
+[node name="victory2" type="Label" parent="UI" unique_id=899961661]
+offset_left = -4.0
+offset_top = 209.0
+offset_right = 1147.0
+offset_bottom = 482.0
+text = "The Holy grail has been stolen"
+label_settings = SubResource("LabelSettings_v31sk")
+horizontal_alignment = 1
+
+[node name="quit" type="Button" parent="UI" unique_id=552961847]
+offset_left = 219.0
+offset_top = 561.0
+offset_right = 441.0
+offset_bottom = 635.0
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+
+[node name="stay" type="Button" parent="UI" unique_id=1174309929]
+offset_left = 586.0
+offset_top = 561.0
+offset_right = 808.0
+offset_bottom = 635.0
+theme_override_font_sizes/font_size = 32
+text = "Keep Looting"
+
+[connection signal="pressed" from="UI/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="UI/stay" to="." method="_on_stay_pressed"]

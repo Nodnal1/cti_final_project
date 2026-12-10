@@ -6,7 +6,8 @@ var detect_num = 0
 var caught = false
 @export var rot :float = 0
 var start
-
+var speed = 2500
+var target = 2317
 
 func _ready() -> void:
 	start = global_position
@@ -16,7 +17,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 
-
+	$scan_line.target_position = Vector2(target,-5)
 	
 	$detection.value = detect_num
 	
@@ -48,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	
 	if not $scan_line.is_colliding():
 		detect_num = 0
-	elif $scan_line.get_collider(0).name == 'player':
+	elif $scan_line.get_collider(0) != null and $scan_line.get_collider(0).name == 'player':
 		if player.disguise == null:
 			detect_num = 100
 		else:
@@ -58,10 +59,12 @@ func _physics_process(delta: float) -> void:
 				detect_num -= 0.5
 	if caught:
 		var direction = global_position.direction_to(player.global_position)
-		velocity = direction * 1000
+		velocity = direction * speed
 		move_and_slide()
 		
 func _process(delta: float) -> void:
+	$scan_line.force_update_transform()
+	
 	if $scan_line.is_colliding():
 		#$eyeline.points = [$scan_line.position, to_local($scan_line.get_collision_point(0))]
 		$eyeline.set_point_position(0,$scan_line.position)

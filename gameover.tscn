@@ -180,7 +180,7 @@ offset_left = -125.0
 offset_top = -57.0
 offset_right = 1207.0
 offset_bottom = 715.0
-color = Color(0, 0.64178574, 0.8987108, 1)
+color = Color(3.128499e-07, 0.24333459, 0.35226178, 1)
 
 [node name="PoliceTape4" type="Sprite2D" parent="UI" unique_id=1500174260]
 visible = false
