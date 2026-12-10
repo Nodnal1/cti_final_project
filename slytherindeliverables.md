@@ -4,7 +4,9 @@
 
 3. [Standup Meeting Log](https://waketechedu-my.sharepoint.com/:x:/g/personal/etgardner_waketech_edu/IQBhZ3M2Qbv4R4q52tHfs-pLATf4zKAh0bpJUKRYSoWcI4s?e=wqM2hq)
 
-4. [Github Repository](https://github.com/Nodnal1/cti_final_project)
+4a. [Github Repository](https://github.com/Nodnal1/cti_final_project)
+
+4b. Itch.io link
 
 5. [Works Cited](WorksCited.pdf)
 
