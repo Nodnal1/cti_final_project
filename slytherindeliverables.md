@@ -6,7 +6,7 @@
 
 4a. [Github Repository](https://github.com/Nodnal1/cti_final_project)
 
-4b. Itch.io link
+4b. [Itch.io link](https://catattack-games.itch.io/theft-invasion)
 
 5. [Works Cited](WorksCited.pdf)
 
@@ -14,4 +14,4 @@
 
 7. [AI-Usage Statement](AIUsageStatement.pdf)
 
-8. [Canva Link](canva.md), Canva File
+8. [Canva Link](canva.md), [Canva File](PresentationFinal.pdf.pdf)
